@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epbr-mocks"
+version = "0.1.0"
+description = "Mock DTI HV-500 inverter and EMUS G1 BMS on CAN, for ePBR SIL and HIL testing"
+requires-python = ">=3.10"
+dependencies = ["python-can>=4.4", "cantools>=39"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+epbr-mocks = "epbr_mocks.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+epbr_mocks = ["dbc/*.dbc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

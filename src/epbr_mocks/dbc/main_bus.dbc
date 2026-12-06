@@ -1,0 +1,203 @@
+VERSION "0.1-starter"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: MONOBOARD DTI EMUS
+
+
+BO_ 33 DTI_SetACCurrent: 8 MONOBOARD
+ SG_ DTI_TargetACCurrent : 7|16@0- (0.1,0) [0|0] "Apk" Vector__XXX
+
+BO_ 65 DTI_SetBrakeCurrent: 8 MONOBOARD
+ SG_ DTI_TargetBrakeCurrent : 7|16@0- (0.1,0) [0|0] "Apk" Vector__XXX
+
+BO_ 97 DTI_SetERPM: 8 MONOBOARD
+ SG_ DTI_TargetERPM : 7|32@0- (1,0) [0|0] "ERPM" Vector__XXX
+
+BO_ 161 DTI_SetRelativeCurrent: 8 MONOBOARD
+ SG_ DTI_TargetRelCurrent : 7|16@0- (0.1,0) [-100|100] "%" Vector__XXX
+
+BO_ 193 DTI_SetRelativeBrakeCurrent: 8 MONOBOARD
+ SG_ DTI_TargetRelBrakeCurrent : 7|16@0- (0.1,0) [0|100] "%" Vector__XXX
+
+BO_ 257 DTI_SetMaxACCurrent: 8 MONOBOARD
+ SG_ DTI_MaxACCurrent : 7|16@0- (0.1,0) [0|0] "Apk" Vector__XXX
+
+BO_ 321 DTI_SetMaxDCCurrent: 8 MONOBOARD
+ SG_ DTI_MaxDCCurrent : 7|16@0- (0.1,0) [0|0] "A" Vector__XXX
+
+BO_ 385 DTI_DriveEnable: 8 MONOBOARD
+ SG_ DTI_DriveEnableCmd : 7|8@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1025 DTI_GeneralData1: 8 DTI
+ SG_ DTI_InputVoltage : 55|16@0- (1,0) [0|0] "V" Vector__XXX
+ SG_ DTI_DutyCycle : 39|16@0- (0.1,0) [0|0] "%" Vector__XXX
+ SG_ DTI_ERPM : 7|32@0- (1,0) [0|0] "ERPM" Vector__XXX
+
+BO_ 1057 DTI_GeneralData2: 8 DTI
+ SG_ DTI_DCCurrent : 23|16@0- (0.1,0) [0|0] "A" Vector__XXX
+ SG_ DTI_ACCurrent : 7|16@0- (0.1,0) [0|0] "Apk" Vector__XXX
+
+BO_ 1089 DTI_GeneralData3: 8 DTI
+ SG_ DTI_FaultCode : 39|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_MotorTemp : 23|16@0- (0.1,0) [0|0] "degC" Vector__XXX
+ SG_ DTI_ControllerTemp : 7|16@0- (0.1,0) [0|0] "degC" Vector__XXX
+
+BO_ 1121 DTI_GeneralData4: 8 DTI
+ SG_ DTI_Iq : 39|32@0- (0.01,0) [0|0] "Apk" Vector__XXX
+ SG_ DTI_Id : 7|32@0- (0.01,0) [0|0] "Apk" Vector__XXX
+
+BO_ 1153 DTI_GeneralData5: 8 DTI
+ SG_ DTI_CANMapVersion : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimPower : 42|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimRPMMax : 41|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimRPMMin : 40|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimMotorTemp : 39|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimMotorAccelTemp : 38|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimInputVoltage : 37|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimIGBTTemp : 36|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimIGBTAccelTemp : 35|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimDriveEnable : 34|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimDCCurrent : 33|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_LimCapTemp : 32|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DriveEnabled : 24|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalOut4 : 23|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalOut3 : 22|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalOut2 : 21|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalOut1 : 20|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalIn4 : 19|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalIn3 : 18|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalIn2 : 17|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_DigitalIn1 : 16|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DTI_BrakeSignal : 8|8@1- (1,0) [0|0] "%" Vector__XXX
+ SG_ DTI_ThrottleSignal : 0|8@1- (1,0) [0|0] "%" Vector__XXX
+
+BO_ 768 EMUS_OverallParams: 8 EMUS
+ SG_ EMUS_NumLiveCells_LSB : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_LastChargingError : 48|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ChargingStageDuration : 39|16@0+ (1,0) [0|0] "min" Vector__XXX
+ SG_ EMUS_ChargingStage : 24|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_NumLiveCells_MSB : 16|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutContactorPrecharge : 15|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutDCDCControl : 14|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutChargingInterlock : 13|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutPowerReduction : 12|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutBatteryFan : 11|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutBatteryContactor : 10|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutHeaterEnable : 9|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_OutChargerEnable : 8|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_InLeakageSensor : 3|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_InFastCharge : 2|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_InChargerMains : 1|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_InIgnitionKey : 0|1@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 775 EMUS_DiagnosticCodes: 8 EMUS
+ SG_ EMUS_StatCellTempValid : 61|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_StatChargingFinished : 60|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_StatLiveCellsValid : 59|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_StatBalRateValid : 58|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_StatModuleTempValid : 57|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_StatCellVoltValid : 56|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_RedHighTemp : 34|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_RedHighCurrent : 33|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_RedLowVoltage : 32|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtFlagsByte3 : 24|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtFlagsByte2 : 16|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtFlagsByte1 : 8|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtMasterSlaveConfig : 7|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtNoCellComm : 6|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtLeakage : 5|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtCellModuleOverHeat : 4|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtChargeOverCurrent : 3|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtDischargeOverCurrent : 2|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtCellOverVoltage : 1|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ EMUS_ProtCellUnderVoltage : 0|1@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 769 EMUS_BatteryVoltage: 8 EMUS
+ SG_ EMUS_TotalVoltage : 31|32@0+ (0.01,0) [0|0] "V" Vector__XXX
+ SG_ EMUS_AvgCellVoltage : 16|8@1+ (0.01,2.0) [0|0] "V" Vector__XXX
+ SG_ EMUS_MaxCellVoltage : 8|8@1+ (0.01,2.0) [0|0] "V" Vector__XXX
+ SG_ EMUS_MinCellVoltage : 0|8@1+ (0.01,2.0) [0|0] "V" Vector__XXX
+
+BO_ 770 EMUS_ModuleTemps: 8 EMUS
+ SG_ EMUS_AvgModuleTemp : 16|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+ SG_ EMUS_MaxModuleTemp : 8|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+ SG_ EMUS_MinModuleTemp : 0|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+
+BO_ 776 EMUS_CellTemps: 8 EMUS
+ SG_ EMUS_AvgCellTemp : 16|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+ SG_ EMUS_MaxCellTemp : 8|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+ SG_ EMUS_MinCellTemp : 0|8@1+ (1,-100) [0|0] "degC" Vector__XXX
+
+BO_ 773 EMUS_StateOfCharge: 8 EMUS
+ SG_ EMUS_SOH : 56|8@1+ (1,0) [0|0] "%" Vector__XXX
+ SG_ EMUS_SOC : 47|16@0+ (0.1,0) [0|0] "%" Vector__XXX
+ SG_ EMUS_EstimatedCharge : 23|16@0+ (0.1,0) [0|0] "Ah" Vector__XXX
+ SG_ EMUS_Current : 7|16@0- (0.1,0) [0|0] "A" Vector__XXX
+
+
+
+
+CM_ BO_ 33 "Switches inverter to current control. Resets timeout.";
+CM_ SG_ 33 DTI_TargetACCurrent "Peak (not RMS). Sign = torque direction.";
+CM_ BO_ 161 "Same as SetACCurrent but in %. Resets timeout.";
+CM_ SG_ 161 DTI_TargetRelCurrent "Percent of configured AC current limits.";
+CM_ BO_ 385 "Needs 'Drive enable via CAN2' set in DTI CAN Tool. Drops on timeout.";
+CM_ SG_ 1025 DTI_InputVoltage "DC bus voltage at the inverter. Use for precharge check.";
+CM_ SG_ 1153 DTI_CANMapVersion "e.g. 24 = V2.4";
+CM_ SG_ 1153 DTI_DriveEnabled "True drive state. 1 = enabled.";
+CM_ BO_ 775 "Any protection flag set = BMS fault. Byte 0 = 0 means OK.";
+CM_ SG_ 775 EMUS_ProtFlagsByte3 "Manual: MSB. Bit meanings TBC.";
+CM_ SG_ 775 EMUS_ProtFlagsByte2 "Manual: 2nd byte. Bit meanings TBC.";
+CM_ SG_ 775 EMUS_ProtFlagsByte1 "Manual: 3rd byte. Bit meanings TBC.";
+CM_ SG_ 773 EMUS_Current "Negative = discharging, positive = charging.";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 1025 20;
+BA_ "GenMsgCycleTime" BO_ 1057 20;
+BA_ "GenMsgCycleTime" BO_ 1089 100;
+BA_ "GenMsgCycleTime" BO_ 1121 100;
+BA_ "GenMsgCycleTime" BO_ 1153 20;
+BA_ "GenMsgCycleTime" BO_ 768 100;
+BA_ "GenMsgCycleTime" BO_ 775 100;
+BA_ "GenMsgCycleTime" BO_ 769 100;
+BA_ "GenMsgCycleTime" BO_ 770 100;
+BA_ "GenMsgCycleTime" BO_ 776 100;
+BA_ "GenMsgCycleTime" BO_ 773 100;
+VAL_ 385 DTI_DriveEnableCmd 0 "DRIVE_NOT_ALLOWED" 1 "DRIVE_ALLOWED" ;
+VAL_ 1089 DTI_FaultCode 0 "NO_FAULTS" 1 "OVERVOLTAGE" 2 "UNDERVOLTAGE" 3 "DRV_ERROR" 4 "ABS_OVERCURRENT" 5 "CTLR_OVERTEMP" 6 "MOTOR_OVERTEMP" 7 "SENSOR_WIRE_FAULT" 8 "SENSOR_GENERAL_FAULT" 9 "CAN_COMMAND_ERROR" 10 "ANALOG_INPUT_ERROR" ;
+VAL_ 768 EMUS_ChargingStage 0 "DISCONNECTED" 1 "PRE_HEATING" 2 "PRE_CHARGING" 3 "MAIN_CHARGING" 4 "BALANCING" 5 "CHARGING_FINISHED" 6 "CHARGING_ERROR" ;
+
+
+
