@@ -37,7 +37,8 @@ from .emus import PROT_BITS
 def status(s):
     d, e, h = s.dti, s.emus, s.hv
     return (f"HV: {h.state:9s} bus={h.voltage:6.1f} V  pack={h.pack_voltage:6.1f} V\n"
-            f"DTI: enabled={d.drive_enabled} fault={d.fault} target={d.target_ac:.1f} A "
+            f"DTI: enabled={d.drive_enabled} fault={d.fault} mode={d.control_mode} "
+            f"target={d.target_ac:.1f} A / {d.target_erpm:.0f} ERPM "
             f"ac={d.ac_current:.1f} A erpm={d.erpm:.0f} timeouts={d.timeouts} silent={d.silent}\n"
             f"EMUS: cell={e.cell_v:.2f} V temp={e.module_temp} C prot=0x{e.protection_byte0:02X} "
             f"I={e.current:.1f} A silent={e.silent}")

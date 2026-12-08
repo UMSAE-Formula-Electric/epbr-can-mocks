@@ -216,8 +216,14 @@ python -m pytest -q      # 8 passed
 
 **Inverter (MockDTI)**
 - Starts with drive disabled. `DTI_DriveEnable = 1` enables it (unless faulted).
-- Current commands (`SetACCurrent`, `SetRelativeCurrent`, brake variants) set the
-  target current and reset the timeout.
+- Three ways to ask for torque, like the real one. Each resets the timeout, and the
+  last one received picks the mode:
+  - `SetACCurrent` (0x01): target peak AC current, signed → current control.
+  - `SetERPM` (0x03): target speed, signed → speed control. A simple speed loop drives
+    ERPM to the target within the AC current limit.
+  - `SetRelativeCurrent` (0x05): −100..100 % of the max AC current → current control.
+    Out of range gives fault 0x09 (CAN command error) and 0 A until the next valid command.
+  - Brake variants (0x02, 0x06) also set the target current.
 - No command for `timeout_s` (default 1 s) drops drive enable (DTI manual 4.3.2).
 - `DTI_InputVoltage` follows the HV bus model, so precharge is visible.
 - `fault` = a DTI fault code forces drive off until cleared and re-enabled.

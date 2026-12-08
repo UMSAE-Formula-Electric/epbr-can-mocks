@@ -99,6 +99,54 @@ def test_drive_enable_and_current(rig):
     assert rig.last("DTI_GeneralData2")["DTI_ACCurrent"] == pytest.approx(100.0, abs=2)  # 50% of 200
 
 
+def test_set_ac_current_signed(rig):
+    """0x01: target peak AC current x10, signed (sign = torque direction)."""
+    rig.send("DTI_DriveEnable", DTI_DriveEnableCmd=1)
+    rig.run(0.5, every=(0.05, lambda: rig.send("DTI_SetACCurrent", DTI_TargetACCurrent=-37.5)))
+    assert rig.sys.dti.control_mode == "current"
+    assert rig.last("DTI_GeneralData2")["DTI_ACCurrent"] == pytest.approx(-37.5, abs=1)
+    # wire format straight from the manual: -37.5 A -> -375 -> 0xFE89, big-endian
+    assert rig.db.get_message_by_name("DTI_SetACCurrent").encode(
+        {"DTI_TargetACCurrent": -37.5}, padding=True)[:2].hex() == "fe89"
+
+
+def test_set_erpm_speed_control(rig):
+    """0x03: signed target ERPM switches to speed control and ERPM settles there."""
+    rig.send("DTI_DriveEnable", DTI_DriveEnableCmd=1)
+    rig.run(2.0, every=(0.05, lambda: rig.send("DTI_SetERPM", DTI_TargetERPM=5000)))
+    assert rig.sys.dti.control_mode == "speed"
+    assert rig.last("DTI_GeneralData1")["DTI_ERPM"] == pytest.approx(5000, abs=100)
+    # reverse direction
+    rig.run(3.0, every=(0.05, lambda: rig.send("DTI_SetERPM", DTI_TargetERPM=-3000)))
+    assert rig.last("DTI_GeneralData1")["DTI_ERPM"] == pytest.approx(-3000, abs=100)
+    # a current command switches back to current control
+    rig.run(0.3, every=(0.05, lambda: rig.send("DTI_SetACCurrent", DTI_TargetACCurrent=10)))
+    assert rig.sys.dti.control_mode == "current"
+    assert rig.last("DTI_GeneralData2")["DTI_ACCurrent"] == pytest.approx(10, abs=1)
+
+
+def test_set_erpm_respects_current_limit(rig):
+    """A big speed step can't ask for more than max_ac_current."""
+    rig.send("DTI_DriveEnable", DTI_DriveEnableCmd=1)
+    rig.run(0.2, every=(0.05, lambda: rig.send("DTI_SetERPM", DTI_TargetERPM=1_000_000)))
+    assert abs(rig.sys.dti.ac_current) <= rig.sys.dti.max_ac_current + 1e-6
+
+
+def test_relative_current_out_of_range_is_can_command_error(rig):
+    """0x05: -100..100 % x10 (manual table 10). Outside that -> fault 0x09
+    'CAN Command error' (table 4) and no current; a valid command clears it."""
+    m = rig.db.get_message_by_name("DTI_SetRelativeCurrent")
+    over = can.Message(arbitration_id=m.frame_id, is_extended_id=False,
+                       data=bytes.fromhex("05dc") + b"\xff" * 6)        # 1500 -> 150.0 %
+    rig.send("DTI_DriveEnable", DTI_DriveEnableCmd=1)
+    rig.run(0.5, every=(0.05, lambda: rig.mb.send(over)))
+    assert rig.last("DTI_GeneralData3")["DTI_FaultCode"] == 0x09
+    assert rig.last("DTI_GeneralData2")["DTI_ACCurrent"] == pytest.approx(0, abs=0.5)
+    rig.run(0.5, every=(0.05, lambda: rig.send("DTI_SetRelativeCurrent", DTI_TargetRelCurrent=-25)))
+    assert rig.last("DTI_GeneralData3")["DTI_FaultCode"] == 0
+    assert rig.last("DTI_GeneralData2")["DTI_ACCurrent"] == pytest.approx(-50.0, abs=2)  # -25% of 200
+
+
 def test_timeout_drops_drive_enable(rig):
     rig.send("DTI_DriveEnable", DTI_DriveEnableCmd=1)
     rig.run(0.5, every=(0.05, lambda: rig.send("DTI_SetACCurrent", DTI_TargetACCurrent=20)))
